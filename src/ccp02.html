@@ -8,10 +8,11 @@
   <link rel="stylesheet" href="cpp02.css">
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.8.0/dist/ethers.umd.min.js"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <!-- App Configuration (gitignored — copy config.example.js to config.js and fill values) -->
+  <script src="config.js"></script>
   <script type="text/javascript">
     (function () {
-      // Initialize EmailJS with Public Key
-      emailjs.init("tEjLq4EvGBxU-oDSD");
+      emailjs.init(window.APP_CONFIG.emailjs.publicKey);
     })();
   </script>
 </head>
@@ -612,18 +613,11 @@
     }
 
     function initializeDashboard() {
-      console.log("Initializing Dashboard...");
-      // Check Auth
       const userEmail = localStorage.getItem('user_email');
       const userName = localStorage.getItem('user_name');
       const userPhoto = localStorage.getItem('user_photo');
 
-      console.log("Auth Check:", { userEmail, userName });
-
       if (!userEmail) {
-        // Only redirect if NOT on localhost (for dev safety) or enable strict mode
-        // For now, redirect.
-        console.warn("No user found. Redirecting to login.");
         window.location.href = 'login.html';
         return;
       }
@@ -1036,8 +1030,6 @@
         // --- SEND EMAIL NOTIFICATION (EmailJS) ---
         const userEmail = localStorage.getItem('user_email');
         if (userEmail) {
-          // alert("Debug: Found email " + userEmail + ". Attempting to send..."); // Debug
-
           const templateParams = {
             to_email: userEmail,
             campaign_title: title,
@@ -1045,13 +1037,11 @@
             message: "Congrats! Your campaign has been successfully launched on the blockchain."
           };
 
-          emailjs.send('service_i0evw7e', 'template_8exl3r2', templateParams)
-            .then(function (response) {
-              console.log('SUCCESS!', response.status, response.text);
+          emailjs.send(window.APP_CONFIG.emailjs.serviceId, window.APP_CONFIG.emailjs.templateId, templateParams)
+            .then(function () {
               showToast('Email Sent', `Confirmation sent to ${userEmail}`, 'success');
               finishLaunch();
-            }, function (error) {
-              console.log('FAILED...', error);
+            }, function () {
               showToast('Email Failed', 'Confirm Gmail permissions in EmailJS dashboard.', 'error');
               finishLaunch();
             });

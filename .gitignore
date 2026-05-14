@@ -1,0 +1,28 @@
+# App secrets — NEVER commit this file. Copy config.example.js → config.js and fill values.
+config.js
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# VS Code (keep .vscode/ tracked if desired, ignore personal overrides)
+.vscode/*.code-snippets
+
+# Live Server cache
+.cache/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
